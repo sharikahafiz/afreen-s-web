@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Some Things About Afreen — Personal Portfolio</title>
+  <!-- Google Fonts for Elegant Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================
+       COLOR PALETTE & VARIABLES
+       ========================================= */
+    :root {
+      --pink-soft: #ffd6e7;
+      --pink-blush: #ffecf4;
+      --pink-accent: #f472b6;
+      --pink-deep: #db2777;
+
+      --sky-soft: #d6f0ff;
+      --sky-mist: #eef8ff;
+      --sky-accent: #38bdf8;
+      --sky-deep: #0284c7;
+
+      --text-main: #2d3142;
+      --text-muted: #5c637a;
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.92);
+      --shadow-soft: 0 18px 45px rgba(153, 175, 212, 0.18);
+    }
+
+    /* =========================================
+       GLOBAL RESET & SMOOTH SCROLL
+       ========================================= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-main);
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: linear-gradient(
+        180deg,
+        var(--pink-blush) 0%,
+        var(--sky-mist) 25%,
+        var(--pink-blush) 52%,
+        var(--sky-mist) 78%,
+        #f9f0ff 100%
+      );
+      position: relative;
+    }
+
+    /* =========================================
+       AMBIENT FLOATING BLOBS
+       ========================================= */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: -1;
+      opacity: 0.65;
+      pointer-events: none;
+      animation: floatBlob 14s ease-in-out infinite alternate;
+    }
+
+    .blob-1 {
+      width: 420px;
+      height: 420px;
+      background: var(--pink-soft);
+      top: -100px;
+      left: -80px;
+    }
+
+    .blob-2 {
+      width: 460px;
+      height: 460px;
+      background: var(--sky-soft);
+      top: 30%;
+      right: -120px;
+      animation-delay: 3s;
+    }
+
+    .blob-3 {
+      width: 400px;
+      height: 400px;
+      background: var(--pink-soft);
+      bottom: 5%;
+      left: 5%;
+      animation-delay: 6s;
+    }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(25px, 35px) scale(1.07); }
+    }
+
+    /* =========================================
+       FLOATING GLASS NAVBAR
+       ========================================= */
+    header {
+      position: sticky;
+      top: 18px;
+      z-index: 100;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    nav {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 999px;
+      padding: 12px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 10px 30px rgba(148, 163, 184, 0.14);
+    }
+
+    .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--pink-deep), var(--sky-deep));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--pink-deep);
+    }
+
+    /* =========================================
+       LAYOUT CONTAINER & SECTIONS
+       ========================================= */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 85px 0;
+    }
+
+    .section-tag {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, var(--pink-soft), var(--sky-soft));
+      color: var(--text-main);
+      margin-bottom: 14px;
+      border: 1px solid #fff;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4.5vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      color: var(--text-main);
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 640px;
+      margin-bottom: 42px;
+    }
+
+    /* =========================================
+       HERO SECTION
+       ========================================= */
+    .hero {
+      padding: 110px 0 90px;
+      text-align: center;
+    }
+
+    .hero-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 36px;
+      padding: 64px 36px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--pink-accent), var(--sky-accent));
+    }
+
+    .avatar-ring {
+      width: 118px;
+      height: 118px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--pink-accent), var(--sky-accent));
+      box-shadow: 0 12px 28px rgba(244, 114, 182, 0.25);
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fff5f9, #f0f9ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--pink-deep);
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.6rem, 6vw, 4.1rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, #be185d 15%, #0369a1 85%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-name-badge {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 18px;
+    }
+
+    .hero-bio {
+      max-width: 620px;
+      margin: 0 auto 32px;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .pill {
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: #ffffff;
+      border: 1px solid rgba(244, 114, 182, 0.3);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+    }
+
+    .pill.sky {
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink-accent), var(--sky-accent));
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.28);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    /* =========================================
+       ATTRACTIVE STYLED LISTS SECTION
+       ========================================= */
+    .lists-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 28px;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 28px;
+      padding: 34px 30px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.3s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      background: linear-gradient(135deg, var(--pink-soft), var(--sky-soft));
+    }
+
+    .card-header h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+    }
+
+    /* Custom Decorative List */
+    .aesthetic-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .aesthetic-list li {
+      position: relative;
+      padding: 14px 16px 14px 44px;
+      background: rgba(255, 255, 255, 0.82);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 1);
+      font-size: 0.95rem;
+      transition: all 0.25s ease;
+    }
+
+    .aesthetic-list li:hover {
+      background: #ffffff;
+      transform: translateX(5px);
+      box-shadow: 0 8px 20px rgba(244, 114, 182, 0.12);
+    }
+
+    .aesthetic-list li::before {
+      content: "✦";
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink-accent), var(--sky-accent));
+      color: white;
+      font-size: 0.72rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .aesthetic-list li strong {
+      display: block;
+      color: var(--text-main);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .aesthetic-list li span {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* =========================================
+       ELEGANT TABLE SECTION
+       ========================================= */
+    .table-wrapper {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+    }
+
+    thead th {
+      text-align: left;
+      padding: 16px 20px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+      background: linear-gradient(90deg, rgba(255, 214, 231, 0.7), rgba(214, 240, 255, 0.7));
+    }
+
+    thead th:first-child {
+      border-top-left-radius: 16px;
+      border-bottom-left-radius: 16px;
+    }
+
+    thead th:last-child {
+      border-top-right-radius: 16px;
+      border-bottom-right-radius: 16px;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      transition: background 0.25s ease;
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    tbody td {
+      padding: 18px 20px;
+      font-size: 0.96rem;
+    }
+
+    .td-label {
+      font-weight: 700;
+      color: var(--pink-deep);
+      width: 28%;
+    }
+
+    .td-value {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .badge-tag {
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--sky-soft);
+      color: var(--sky-deep);
+    }
+
+    .badge-tag.pink {
+      background: var(--pink-soft);
+      color: var(--pink-deep);
+    }
+
+    /* =========================================
+       CREATIVE PALETTE & MOODBOARD SECTION
+       ========================================= */
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .mood-card {
+      border-radius: 26px;
+      padding: 32px 26px;
+      border: 1.5px solid #ffffff;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .mood-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .mood-pink {
+      background: linear-gradient(160deg, #fff0f7, #ffd6e7);
+    }
+
+    .mood-sky {
+      background: linear-gradient(160deg, #f0f9ff, #d6f0ff);
+    }
+
+    .mood-blend {
+      background: linear-gradient(160deg, #ffd6e7 0%, #eef8ff 100%);
+    }
+
+    .mood-emoji {
+      font-size: 2.3rem;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .mood-card h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .mood-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       QUOTE & FOOTER
+       ========================================= */
+    .quote-banner {
+      background: linear-gradient(135deg, rgba(255, 214, 231, 0.85), rgba(214, 240, 255, 0.85));
+      border: 1.5px solid #ffffff;
+      border-radius: 32px;
+      padding: 54px 32px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .quote-banner blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+      font-style: italic;
+      font-weight: 600;
+      color: var(--text-main);
+      max-width: 700px;
+      margin: 0 auto 14px;
+    }
+
+    .quote-banner cite {
+      font-style: normal;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--pink-deep);
+      letter-spacing: 0.6px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 48px 20px 64px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    footer strong {
+      color: var(--text-main);
+    }
+
+    /* =========================================
+       RESPONSIVE ADJUSTMENTS
+       ========================================= */
+    @media (max-width: 640px) {
+      nav {
+        padding: 12px 18px;
+      }
+      .nav-links {
+        gap: 14px;
+      }
+      .nav-links a {
+        font-size: 0.82rem;
+      }
+      .hero-card {
+        padding: 46px 22px;
+      }
+      section {
+        padding: 60px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Soft Floating Background Shapes -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- Sticky Navigation Bar -->
+  <header>
+    <nav>
+      <a href="#top" class="brand">Afreen ✦</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#lists">Passions</a></li>
+        <li><a href="#table">Profile Table</a></li>
+        <li><a href="#aesthetic">Aesthetic</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top" class="container">
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="about">
+      <div class="hero-card">
+        <div class="avatar-ring">
+          <div class="avatar-inner">SA</div>
+        </div>
+
+        <span class="section-tag">Personal Portfolio</span>
+        <h1>Some Things About Afreen</h1>
+        <p class="hero-name-badge">Sharika Hafiz Afreen</p>
+
+        <p class="hero-bio">
+          Welcome to my little corner of the internet! I am an 11th-grade Business Studies student with a love for soft pastels, fresh ideas, creative painting, and discovering inspiring corners of the world.
+        </p>
+
+        <div class="hero-pills">
+          <span class="pill">🌸 Grade 11 Student</span>
+          <span class="pill sky">📊 Business Studies Group</span>
+          <span class="pill">🎨 Painting &amp; Art</span>
+          <span class="pill sky">✨ Exploring &amp; Scrolling</span>
+        </div>
+
+        <div class="cta-group">
+          <a href="#lists" class="btn btn-primary">Explore My World</a>
+          <a href="#table" class="btn btn-secondary">View Quick Facts</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ATTRACTIVE LISTS SECTION -->
+    <section id="lists">
+      <span class="section-tag">Favorites &amp; Focus</span>
+      <h2 class="section-title">What Inspires My Days</h2>
+      <p class="section-subtitle">
+        A curated look into the hobbies that spark my joy and the academic path I am building right now.
+      </p>
+
+      <div class="lists-grid">
+        <!-- List Card 1: Hobbies -->
+        <div class="glass-card">
+          <div class="card-header">
+            <div class="icon-box">🎨</div>
+            <h3>Things I Love Doing</h3>
+          </div>
+          <ul class="aesthetic-list">
+            <li>
+              <strong>Painting &amp; Color Blending</strong>
+              <span>Bringing soft light pink &amp; sky blue palettes to life on canvas.</span>
+            </li>
+            <li>
+              <strong>Exploring New Places &amp; Ideas</strong>
+              <span>Always curious to discover hidden aesthetics, cafés, and fresh perspectives.</span>
+            </li>
+            <li>
+              <strong>Aesthetic Scrolling</strong>
+              <span>Curating moodboards, design inspiration, and cozy digital spaces.</span>
+            </li>
+            <li>
+              <strong>Collecting Elegant Details</strong>
+              <span>Appreciating pastel stationery, dreamy skies, and thoughtful design.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- List Card 2: Academics & Mindset -->
+        <div class="glass-card">
+          <div class="card-header">
+            <div class="icon-box">💼</div>
+            <h3>11th Grade Journey</h3>
+          </div>
+          <ul class="aesthetic-list">
+            <li>
+              <strong>Business Studies Group</strong>
+              <span>Learning how strategy, commerce, and creative thinking shape the world.</span>
+            </li>
+            <li>
+              <strong>Creative + Analytical Balance</strong>
+              <span>Combining an artist's eye for beauty with smart business fundamentals.</span>
+            </li>
+            <li>
+              <strong>Personal Growth Mindset</strong>
+              <span>Stepping into higher secondary life with curiosity, grace, and ambition.</span>
+            </li>
+            <li>
+              <strong>Future Vision</strong>
+              <span>Building skills today that blend elegance, leadership, and originality.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ELEGANT SUMMARY TABLE SECTION -->
+    <section id="table">
+      <span class="section-tag">At A Glance</span>
+      <h2 class="section-title">Afreen's Personal Snapshot</h2>
+      <p class="section-subtitle">
+        Everything about me organized neatly in one place.
+      </p>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Details</th>
+              <th>Vibe</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-label">Full Name</td>
+              <td class="td-value">Sharika Hafiz Afree
